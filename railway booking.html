@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Railway Booking System</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#0f2027,#203a43,#2c5364);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+.container{
+    background:white;
+    width:650px;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+h2{text-align:center;margin-bottom:20px;}
+label{font-weight:bold;}
+input,select{
+    width:100%;
+    padding:8px;
+    margin:6px 0 12px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#0f2027;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+button:hover{background:#203a43;}
+.ticket{
+    margin-top:20px;
+    padding:15px;
+    background:#f4f4f4;
+    border-radius:8px;
+    display:none;
+}
+.train-info{
+    background:#eef;
+    padding:10px;
+    border-radius:5px;
+    margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>🚆 Advanced Railway Booking System</h2>
+
+<label>Passenger Name</label>
+<input type="text" id="name">
+
+<label>Select Train</label>
+<select id="train" onchange="updateTrainInfo()">
+    <option value="">-- Select Train --</option>
+    <option value="Express|1200|Delhi-Mumbai">Rajdhani Express (1200₹)</option>
+    <option value="Superfast|800|Chennai-Bangalore">Superfast Express (800₹)</option>
+    <option value="Passenger|500|Kolkata-Patna">Passenger Train (500₹)</option>
+</select>
+
+<div class="train-info" id="trainInfo"></div>
+
+<label>Date of Journey</label>
+<input type="date" id="date">
+
+<label>Class</label>
+<select id="class">
+    <option value="Sleeper">Sleeper</option>
+    <option value="AC">AC (+300₹)</option>
+    <option value="First Class">First Class (+600₹)</option>
+</select>
+
+<label>Number of Passengers</label>
+<input type="number" id="passengers" min="1" value="1">
+
+<label>Select Seat Preference</label>
+<select id="seat">
+    <option>Window</option>
+    <option>Middle</option>
+    <option>Aisle</option>
+</select>
+
+<button onclick="bookTicket()">Book Ticket</button>
+
+<div class="ticket" id="ticket"></div>
+</div>
+
+<script>
+function updateTrainInfo(){
+    let train = document.getElementById("train").value;
+    let infoBox = document.getElementById("trainInfo");
+    if(train===""){
+        infoBox.innerHTML="";
+        return;
+    }
+    let details=train.split("|");
+    infoBox.innerHTML=
+        "<strong>Train Type:</strong> "+details[0]+"<br>"+
+        "<strong>Route:</strong> "+details[2]+"<br>"+
+        "<strong>Base Fare:</strong> ₹"+details[1];
+}
+
+function bookTicket(){
+    let name=document.getElementById("name").value;
+    let train=document.getElementById("train").value;
+    let date=document.getElementById("date").value;
+    let travelClass=document.getElementById("class").value;
+    let passengers=parseInt(document.getElementById("passengers").value);
+    let seat=document.getElementById("seat").value;
+
+    if(name===""||train===""||date===""){
+        alert("Please fill all required fields!");
+        return;
+    }
+
+    let details=train.split("|");
+    let baseFare=parseInt(details[1]);
+    let route=details[2];
+
+    let classExtra=0;
+    if(travelClass==="AC") classExtra=300;
+    if(travelClass==="First Class") classExtra=600;
+
+    let totalFare=(baseFare+classExtra)*passengers;
+
+    let bookingId="RB"+Math.floor(Math.random()*1000000);
+
+    document.getElementById("ticket").style.display="block";
+    document.getElementById("ticket").innerHTML=
+        "<h3>🎟 Booking Confirmation</h3>"+
+        "<strong>Booking ID:</strong> "+bookingId+"<br>"+
+        "<strong>Name:</strong> "+name+"<br>"+
+        "<strong>Train:</strong> "+details[0]+"<br>"+
+        "<strong>Route:</strong> "+route+"<br>"+
+        "<strong>Date:</strong> "+date+"<br>"+
+        "<strong>Class:</strong> "+travelClass+"<br>"+
+        "<strong>Passengers:</strong> "+passengers+"<br>"+
+        "<strong>Seat Preference:</strong> "+seat+"<br>"+
+        "<strong>Total Fare:</strong> ₹"+totalFare;
+}
+</script>
+
+</body>
+</html>
